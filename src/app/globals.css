@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f7f2e8;
+  --color-sand: #ece3d2;
+  --color-stone: #d3cabb;
+  --color-ink: #23201d;
+  --color-muted: #665f56;
+  --color-orange: #e2641e;
+  --color-rust: #a5450f;
+  --color-night: #12100e;
+  --font-serif: "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-sans: "Jost Variable", "Gill Sans", Futura, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { font-variant-numeric: lining-nums; background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); font-weight: 300; font-size: 1.0625rem; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 300; line-height: 1.02; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--color-rust); outline-offset: 4px; }
+.bg-night :focus-visible, .bg-orange :focus-visible { outline-color: currentColor; }
+::selection { background: var(--color-orange); color: var(--color-night); }
+
+@utility shell { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 5rem); }
+@utility display { font-size: clamp(2.75rem, 6vw, 5.25rem); }
+/* A saddle stitch: the site's one ornament, standing for work checked point by point. */
+@utility stitch { height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 16px); }
+@utility underline-grow {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  padding-bottom: 2px; transition: background-size .45s ease;
+  &:hover, &:focus-visible { background-size: 100% 1px; }
+}
+
+/* Page-loading curtain: pure CSS, so it always lifts even without JavaScript. */
+.curtain { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 1rem; background: var(--color-orange); color: var(--color-night); animation: lift .7s 1s cubic-bezier(.76,0,.24,1) forwards; }
+.curtain .stitch { width: 0; animation: sew .9s ease forwards; }
+@keyframes sew { to { width: 12rem; } }
+@keyframes lift { to { transform: translateY(-101%); visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .curtain { display: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
